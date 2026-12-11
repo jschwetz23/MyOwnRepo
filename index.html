@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitTrack - Nutrition & Exercise Planner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">FT</span> FitTrack</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="plan" role="tab">My Plan</button>
+      <button class="tab" data-tab="track" role="tab">Daily Log</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ PLAN TAB ============ -->
+    <section id="tab-plan" class="tab-panel active">
+      <div class="layout">
+        <form id="plan-form" class="card form-card" novalidate>
+          <h2>Your details</h2>
+
+          <div class="segmented" id="units">
+            <label><input type="radio" name="units" value="imperial" checked /> <span>lb / ft</span></label>
+            <label><input type="radio" name="units" value="metric" /> <span>kg / cm</span></label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span class="lbl">Weight <em class="u-weight">(lb)</em></span>
+              <input type="number" name="weight" min="1" step="0.1" required placeholder="170" />
+            </label>
+            <label class="field">
+              <span class="lbl">Age</span>
+              <input type="number" name="age" min="18" max="100" required placeholder="21" />
+            </label>
+          </div>
+
+          <div class="row imperial-only">
+            <label class="field">
+              <span class="lbl">Height (ft)</span>
+              <input type="number" name="heightFt" min="3" max="7" placeholder="5" />
+            </label>
+            <label class="field">
+              <span class="lbl">Height (in)</span>
+              <input type="number" name="heightIn" min="0" max="11.9" step="0.5" placeholder="10" />
+            </label>
+          </div>
+          <div class="row metric-only hidden">
+            <label class="field">
+              <span class="lbl">Height (cm)</span>
+              <input type="number" name="heightCm" min="120" max="230" placeholder="178" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span class="lbl">Sex</span>
+              <select name="sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="lbl">Activity level</span>
+              <select name="activity">
+                <option value="sedentary">Sedentary</option>
+                <option value="light">Lightly active</option>
+                <option value="moderate" selected>Moderately active</option>
+                <option value="active">Very active</option>
+                <option value="athlete">Athlete</option>
+              </select>
+            </label>
+          </div>
+
+          <span class="lbl">Goal</span>
+          <div class="goal-picker">
+            <label><input type="radio" name="goal" value="cut" /><span><b>Cut</b><small>Lose fat</small></span></label>
+            <label><input type="radio" name="goal" value="maintain" checked /><span><b>Maintain</b><small>Stay steady</small></span></label>
+            <label><input type="radio" name="goal" value="bulk" /><span><b>Bulk</b><small>Build muscle</small></span></label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span class="lbl">Experience</span>
+              <select name="experience">
+                <option value="beginner">Beginner (&lt; 1 yr)</option>
+                <option value="intermediate">Intermediate (1+ yr)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="lbl">Days / week</span>
+              <select name="days">
+                <option value="3">3 days</option>
+                <option value="4" selected>4 days</option>
+                <option value="5">5 days</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="lbl">Equipment</span>
+            <select name="equipment">
+              <option value="gym">Full gym</option>
+              <option value="home">Home / minimal equipment</option>
+            </select>
+          </label>
+
+          <div id="form-errors" class="errors hidden" role="alert"></div>
+          <button type="submit" class="btn primary">Build my plan</button>
+        </form>
+
+        <div id="results" class="results">
+          <div class="card empty-state">
+            <div class="big-emoji">🥗🏋️</div>
+            <h2>Get your personalized plan</h2>
+            <p>Enter your height, weight and goal, and FitTrack will calculate your daily calorie and macro targets and build you a weekly workout plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRACK TAB ============ -->
+    <section id="tab-track" class="tab-panel">
+      <div class="layout">
+        <form id="log-form" class="card form-card">
+          <h2>Log today</h2>
+          <label class="field"><span class="lbl">Date</span><input type="date" name="date" required /></label>
+          <div class="row">
+            <label class="field"><span class="lbl">Weight <em class="u-weight">(lb)</em></span><input type="number" name="weight" step="0.1" placeholder="optional" /></label>
+            <label class="field"><span class="lbl">Calories eaten</span><input type="number" name="calories" placeholder="optional" /></label>
+          </div>
+          <label class="field"><span class="lbl">Workout</span>
+            <select name="workout">
+              <option value="">None / rest day</option>
+              <option value="done">Completed planned workout</option>
+              <option value="partial">Partial workout</option>
+              <option value="cardio">Cardio only</option>
+            </select>
+          </label>
+          <button class="btn primary" type="submit">Save entry</button>
+          <p class="muted small">Entries are saved in this browser only (localStorage), so no account is needed.</p>
+        </form>
+
+        <div class="results">
+          <div class="card">
+            <h2>Progress</h2>
+            <div id="track-stats" class="stat-grid"></div>
+            <div id="weight-chart" class="chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>History</h2>
+              <button id="clear-log" class="btn ghost small">Clear all</button>
+            </div>
+            <div id="log-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FitTrack gives general fitness information, not medical advice. Check with a healthcare provider before starting a new diet or exercise program.</p>
+    <p class="muted small">Environment: <span id="env">…</span></p>
+  </footer>
+
+  <script src="calculator.js"></script>
+  <script src="exercisePlans.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
