@@ -2,57 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FitTrack - Nutrition & Exercise Planner</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FitTrack</title>
+  <meta name="description" content="Personal calorie, macro and workout tracker" />
+  <meta name="theme-color" content="#1f8a5b" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FitTrack" />
+  <script>
+    // Set the theme before the page paints, so dark mode doesn't flash white.
+    try {
+      var s = JSON.parse(localStorage.getItem("fittrack.settings") || "{}");
+      var t = s.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><span class="logo">FT</span> FitTrack</div>
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="plan" role="tab">My Plan</button>
-      <button class="tab" data-tab="track" role="tab">Daily Log</button>
+      <button class="tab" data-tab="plan" role="tab">Plan</button>
+      <button class="tab" data-tab="workout" role="tab">Workout</button>
+      <button class="tab" data-tab="track" role="tab">Log</button>
     </nav>
+    <div class="tools">
+      <div class="mini-seg" id="units-toggle" role="group" aria-label="Units">
+        <button type="button" data-units="imperial">lb</button>
+        <button type="button" data-units="metric">kg</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+      <button type="button" class="icon-btn hidden" id="install-btn" title="Install FitTrack as an app">⬇︎</button>
+    </div>
   </header>
 
   <main>
     <!-- ============ PLAN TAB ============ -->
-    <section id="tab-plan" class="tab-panel active">
+    <section id="tab-plan" class="tab-panel">
       <div class="layout">
         <form id="plan-form" class="card form-card" novalidate>
           <h2>Your details</h2>
 
-          <div class="segmented" id="units">
-            <label><input type="radio" name="units" value="imperial" checked /> <span>lb / ft</span></label>
-            <label><input type="radio" name="units" value="metric" /> <span>kg / cm</span></label>
-          </div>
-
           <div class="row">
             <label class="field">
               <span class="lbl">Weight <em class="u-weight">(lb)</em></span>
-              <input type="number" name="weight" min="1" step="0.1" required placeholder="170" />
+              <input type="number" name="weight" min="1" step="0.1" required placeholder="170" inputmode="decimal" />
             </label>
             <label class="field">
               <span class="lbl">Age</span>
-              <input type="number" name="age" min="18" max="100" required placeholder="21" />
+              <input type="number" name="age" min="18" max="100" required placeholder="21" inputmode="numeric" />
             </label>
           </div>
 
           <div class="row imperial-only">
             <label class="field">
               <span class="lbl">Height (ft)</span>
-              <input type="number" name="heightFt" min="3" max="7" placeholder="5" />
+              <input type="number" name="heightFt" min="3" max="7" placeholder="5" inputmode="numeric" />
             </label>
             <label class="field">
               <span class="lbl">Height (in)</span>
-              <input type="number" name="heightIn" min="0" max="11.9" step="0.5" placeholder="10" />
+              <input type="number" name="heightIn" min="0" max="11.9" step="0.5" placeholder="10" inputmode="decimal" />
             </label>
           </div>
           <div class="row metric-only hidden">
             <label class="field">
               <span class="lbl">Height (cm)</span>
-              <input type="number" name="heightCm" min="120" max="230" placeholder="178" />
+              <input type="number" name="heightCm" min="120" max="230" placeholder="178" inputmode="decimal" />
             </label>
           </div>
 
@@ -123,40 +143,72 @@
       </div>
     </section>
 
-    <!-- ============ TRACK TAB ============ -->
+    <!-- ============ WORKOUT TAB ============ -->
+    <section id="tab-workout" class="tab-panel">
+      <div class="layout">
+        <div class="card form-card" id="workout-side"></div>
+        <div class="results" id="workout-view"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOG TAB ============ -->
     <section id="tab-track" class="tab-panel">
       <div class="layout">
-        <form id="log-form" class="card form-card">
-          <h2>Log today</h2>
-          <label class="field"><span class="lbl">Date</span><input type="date" name="date" required /></label>
-          <div class="row">
-            <label class="field"><span class="lbl">Weight <em class="u-weight">(lb)</em></span><input type="number" name="weight" step="0.1" placeholder="optional" /></label>
-            <label class="field"><span class="lbl">Calories eaten</span><input type="number" name="calories" placeholder="optional" /></label>
+        <div class="side-stack">
+          <form id="day-form" class="card">
+            <div class="date-nav">
+              <button type="button" class="icon-btn" id="day-prev" aria-label="Previous day">‹</button>
+              <input type="date" name="date" id="day-date" required />
+              <button type="button" class="icon-btn" id="day-next" aria-label="Next day">›</button>
+            </div>
+            <div class="row">
+              <label class="field"><span class="lbl">Weight <em class="u-weight">(lb)</em></span><input type="number" name="weight" step="0.1" placeholder="optional" inputmode="decimal" /></label>
+              <label class="field"><span class="lbl">Workout</span>
+                <select name="workout">
+                  <option value="">None / rest</option>
+                  <option value="done">Completed</option>
+                  <option value="partial">Partial</option>
+                  <option value="cardio">Cardio only</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn primary" type="submit">Save day</button>
+            <p class="saved-note small" id="day-saved"></p>
+          </form>
+
+          <div class="card">
+            <h2>Meals</h2>
+            <div id="meal-summary"></div>
+            <ul id="meal-list" class="meal-list"></ul>
+            <form id="meal-form" class="meal-form">
+              <input name="name" placeholder="Meal (e.g. Lunch)" maxlength="40" />
+              <input name="calories" type="number" min="0" max="10000" placeholder="kcal" required inputmode="numeric" />
+              <input name="protein" type="number" min="0" max="500" placeholder="protein g" inputmode="numeric" />
+              <button class="btn primary small-btn" type="submit">Add</button>
+            </form>
           </div>
-          <label class="field"><span class="lbl">Workout</span>
-            <select name="workout">
-              <option value="">None / rest day</option>
-              <option value="done">Completed planned workout</option>
-              <option value="partial">Partial workout</option>
-              <option value="cardio">Cardio only</option>
-            </select>
-          </label>
-          <button class="btn primary" type="submit">Save entry</button>
-          <p class="muted small">Entries are saved in this browser only (localStorage), so no account is needed.</p>
-        </form>
+        </div>
 
         <div class="results">
           <div class="card">
             <h2>Progress</h2>
             <div id="track-stats" class="stat-grid"></div>
             <div id="weight-chart" class="chart"></div>
+            <div id="adaptive"></div>
           </div>
           <div class="card">
-            <div class="card-head">
-              <h2>History</h2>
-              <button id="clear-log" class="btn ghost small">Clear all</button>
+            <h2>History</h2>
+            <div id="log-table" class="table-scroll"></div>
+          </div>
+          <div class="card">
+            <h2>Backup</h2>
+            <p class="muted small">Your data is stored only in this browser. Download a backup now and then, and use it to move your data to another device.</p>
+            <div class="btn-row">
+              <button type="button" class="btn ghost" id="export-btn">⬇︎ Download backup</button>
+              <label class="btn ghost file-btn">⬆︎ Restore backup<input type="file" id="import-file" accept="application/json,.json" /></label>
+              <button type="button" class="btn ghost danger" id="clear-log">Clear log</button>
             </div>
-            <div id="log-table"></div>
+            <p class="saved-note small" id="backup-msg"></p>
           </div>
         </div>
       </div>
@@ -165,7 +217,7 @@
 
   <footer>
     <p>FitTrack gives general fitness information, not medical advice. Check with a healthcare provider before starting a new diet or exercise program.</p>
-    <p class="muted small">Environment: <span id="env">…</span></p>
+    <p class="muted small" id="install-hint">Tip: install FitTrack on your phone. iPhone: Safari → Share → <b>Add to Home Screen</b>. Android: Chrome menu → <b>Install app</b>.</p>
   </footer>
 
   <script src="calculator.js"></script>

@@ -1,9 +1,18 @@
 # FitTrack (personal copy)
 
-My personal FitTrack: a calorie, macro and workout planner. Enter height, weight, age, activity level and a goal (cut / maintain / bulk) to get a daily calorie target, a macro split and a weekly workout plan. The Daily Log tab tracks weight, calories and workouts.
+My personal calorie, macro and workout tracker.
 
 **Live site:** https://jschwetz23.github.io/MyOwnRepo/
 
-This is a static version for GitHub Pages: all the math runs in the browser and the log is saved in the browser's localStorage, so no server is needed.
+## Features
+- **Plan:** enter height, weight, age, activity and a goal (cut / maintain / bulk) to get a daily calorie target, macros and a weekly workout plan.
+- **Workout:** tick off sets and record the weight you used. Each exercise shows what you did last time, so you know what to beat.
+- **Log:** weight, meals (calories + protein) with "calories left today", a weight chart with a 7-day average, and history you can edit or delete.
+- **Smart calorie target:** after about 2 weeks of logging, it estimates your *real* maintenance calories from your weight trend and offers to update your target.
+- **Backup / restore:** download your data as a file, or move it to another device.
+- **Installable:** add it to your phone's home screen. It works offline too.
+- lb/kg switch and dark mode.
+
+Everything runs in the browser, and data is saved in localStorage on each device, so there's no server or account.
 
 General fitness information only, not medical advice.
