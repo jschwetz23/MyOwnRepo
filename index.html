@@ -180,6 +180,7 @@
             <h2>Meals</h2>
             <div id="meal-summary"></div>
             <ul id="meal-list" class="meal-list"></ul>
+            <div id="quick-meals"></div>
             <form id="meal-form" class="meal-form">
               <input name="name" placeholder="Meal (e.g. Lunch)" maxlength="40" />
               <input name="calories" type="number" min="0" max="10000" placeholder="kcal" required inputmode="numeric" />
@@ -190,6 +191,7 @@
         </div>
 
         <div class="results">
+          <div class="card" id="week-card"></div>
           <div class="card">
             <h2>Progress</h2>
             <div id="track-stats" class="stat-grid"></div>
@@ -214,6 +216,24 @@
       </div>
     </section>
   </main>
+
+  <!-- Rest timer (Workout tab) -->
+  <div id="rest-bar" class="rest-bar hidden" role="timer" aria-live="polite">
+    <div class="rest-fill" id="rest-fill"></div>
+    <div class="rest-inner">
+      <div class="rest-text"><span class="rest-time" id="rest-time">0:00</span><span class="rest-label" id="rest-label"></span></div>
+      <div class="rest-btns">
+        <button type="button" data-rest="-15" aria-label="Remove 15 seconds">−15</button>
+        <button type="button" data-rest="15" aria-label="Add 15 seconds">+15</button>
+        <button type="button" data-rest="skip">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toast-msg"></span><button type="button" id="toast-undo">Undo</button>
+  </div>
 
   <footer>
     <p>FitTrack gives general fitness information, not medical advice. Check with a healthcare provider before starting a new diet or exercise program.</p>

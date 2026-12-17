@@ -4,7 +4,7 @@
 // (even with no signal at the gym), and a fresh copy is fetched in the
 // background, so updates show up the next time you open the app.
 // Bump CACHE when the list of files changes.
-const CACHE = "fittrack-v2";
+const CACHE = "fittrack-v3";
 const FILES = [
   "./",
   "./index.html",
